@@ -1,0 +1,419 @@
+<title>Bengaluru Jatre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a market-stall grid of event "tickets" below a hand-painted hero band;
+   a sticky filter rail (chips, not dropdowns) makes the live result count the main feedback loop. */
+:root{
+  --bg:#f6f3fb;
+  --surface:#ffffff;
+  --surface-2:#ece4f7;
+  --fg:#2e2340;
+  --muted:#7b6f93;
+  --border:#ded0ef;
+  --accent:#8c6fd1;      /* lavender */
+  --accent-fg:#fbf9ff;
+  --accent-2:#5f8fb0;    /* dusty periwinkle-blue */
+  --accent-3:#d79bd0;    /* orchid pink */
+  --chip-bg:#ece4f7;
+  --chip-fg:#4c3f65;
+  --shadow: 0 10px 30px -14px rgba(60,40,90,.28);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1726;
+    --surface:#261f33;
+    --surface-2:#30273f;
+    --fg:#ece6f7;
+    --muted:#a99cc1;
+    --border:#3c3250;
+    --accent:#b39bf0;
+    --accent-fg:#201a2c;
+    --accent-2:#8fb9d8;
+    --accent-3:#e4b3dd;
+    --chip-bg:#30273f;
+    --chip-fg:#d6cce9;
+    --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1726;
+  --surface:#261f33;
+  --surface-2:#30273f;
+  --fg:#ece6f7;
+  --muted:#a99cc1;
+  --border:#3c3250;
+  --accent:#b39bf0;
+  --accent-fg:#201a2c;
+  --accent-2:#8fb9d8;
+  --accent-3:#e4b3dd;
+  --chip-bg:#30273f;
+  --chip-fg:#d6cce9;
+  --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:Manrope,system-ui,sans-serif;line-height:1.5}
+h1,h2,h3,.display{font-family:Fraunces,Georgia,serif;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--border)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg)}
+.site-inner{display:flex;align-items:center;justify-content:space-between;padding-block:14px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;text-decoration:none;white-space:nowrap}
+.brand .mark{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 180deg,var(--accent),var(--accent-3),var(--accent-2),var(--accent));flex:none}
+nav.topnav{display:flex;gap:22px;font-weight:600;font-size:.92rem;color:var(--muted)}
+nav.topnav a{text-decoration:none}
+nav.topnav a:hover{color:var(--fg)}
+.site-inner .sub{display:none}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);background:
+  radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%),
+  radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 50%),
+  radial-gradient(circle at 70% 90%, color-mix(in srgb, var(--accent-3) 22%, transparent), transparent 50%),
+  var(--bg);
+  border-bottom:1px solid var(--border)}
+.hero-inner{padding-block:1rem 2.6rem;max-width:720px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-2);margin-bottom:14px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(2.3rem,6vw,3.6rem);font-weight:600;margin:0 0 14px;line-height:1.02}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p.lede{color:var(--muted);font-size:1.08rem;max-width:46ch;margin:0 0 24px}
+.search-row{display:flex;gap:10px;max-width:480px}
+.search-row input{flex:1;min-width:0;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--fg);font-size:.95rem;font-family:inherit}
+.search-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.search-row button{padding:13px 20px;border-radius:12px;border:none;background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:.92rem;cursor:pointer;white-space:nowrap}
+.search-row button:hover{filter:brightness(1.07)}
+
+/* filter rail */
+.filter-rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:20;background:var(--bg);border-bottom:1px solid var(--border);padding-block:14px}
+.filter-rail .wrap{display:flex;flex-direction:column;gap:12px}
+.filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filter-row .label{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;flex:none;width:72px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.chip{border:1px solid var(--border);background:var(--chip-bg);color:var(--chip-fg);border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--accent)}
+.chip.active{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+select.loc-select{appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--chip-bg) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%237b6f93" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 12px center/14px 14px;color:var(--chip-fg);border-radius:999px;padding:7px 34px 7px 14px;font-size:.84rem;font-weight:600;font-family:inherit;cursor:pointer}
+select.loc-select:focus{outline:2px solid var(--accent);outline-offset:1px}
+select.loc-select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.clear-btn{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:700;cursor:pointer;flex:none}
+.clear-btn:hover{color:var(--accent);border-color:var(--accent)}
+.result-line{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.result-line strong{color:var(--fg)}
+
+/* events */
+.events-section{padding-block:36px 60px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px;gap:10px;flex-wrap:wrap}
+.section-head h2{font-size:1.6rem;font-weight:600;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
+.card-top{display:flex;gap:14px;padding:18px 18px 0}
+.date-tile{flex:none;width:58px;height:58px;border-radius:12px;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--border)}
+.date-tile .d{font-family:Fraunces,serif;font-size:1.35rem;font-weight:600;line-height:1}
+.date-tile .m{font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card-head-text{min-width:0;flex:1}
+.card-head-text h3{font-size:1.08rem;margin:0 0 4px;font-weight:600;line-height:1.25}
+.card-head-text .subtitle{font-size:.86rem;color:var(--muted);line-height:1.35}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 0}
+.tag{font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--surface-2);color:var(--accent-2);border:1px solid var(--border)}
+.tag.free{color:var(--accent);}
+.card-body{padding:12px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta-line{display:flex;align-items:center;gap:7px;font-size:.83rem;color:var(--muted)}
+.meta-line svg{flex:none;width:15px;height:15px;opacity:.8}
+.note{font-size:.78rem;color:var(--muted);background:var(--surface-2);border-radius:8px;padding:8px 10px;margin-top:2px}
+.card-foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-size:.8rem;font-weight:700;color:var(--accent-2)}
+.know-more{font-size:.82rem;font-weight:700;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.know-more:hover{text-decoration:underline}
+
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted)}
+.empty button{margin-top:14px}
+
+/* newsletter */
+.newsletter{background:var(--surface-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.newsletter .wrap{padding-block:42px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.newsletter h2{font-size:1.4rem;margin:0 0 6px;font-weight:600}
+.newsletter p{margin:0;color:var(--muted);max-width:40ch;font-size:.9rem}
+.nl-form{display:flex;gap:8px;flex:none}
+.nl-form input{padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--fg);font-family:inherit;min-width:180px}
+.nl-form button{padding:11px 18px;border-radius:10px;border:none;background:var(--accent);color:var(--accent-fg);font-weight:700;cursor:pointer}
+
+footer.site{padding-block:32px;font-size:.84rem;color:var(--muted);border-top:1px solid var(--border)}
+footer.site .wrap{display:flex;flex-direction:column;gap:10px}
+footer.site .flinks{display:flex;gap:18px;flex-wrap:wrap}
+footer.site a{text-decoration:none}
+footer.site a:hover{color:var(--fg)}
+
+@media (max-width:720px){
+  nav.topnav{display:none}
+  .filter-row .label{width:auto}
+  .filter-rail{position:static}
+  header.site{position:static}
+}
+</style>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="#top"><span class="mark"></span>Bengaluru Jatre</a>
+    <nav class="topnav">
+      <a href="#events">Events</a>
+      <a href="#venues">Venues</a>
+      <a href="#genre">Genre</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Jatre 2026 · December in Bengaluru</span>
+    <h1>Every walk, workshop &amp;<br><em>mela</em> worth showing up for.</h1>
+    <p class="lede">A living calendar of heritage trails, craft bazaars and art shows across the city — curated, filterable, and updated as new events are listed.</p>
+    <form class="search-row" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search by name, venue or neighbourhood…" aria-label="Search events">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<div class="filter-rail" id="genre">
+  <div class="wrap">
+    <div class="filter-row">
+      <span class="label">Genre</span>
+      <div class="chips" id="genreChips"></div>
+    </div>
+    <div class="filter-row" id="venues">
+      <span class="label">Date</span>
+      <div class="chips" id="dateChips"></div>
+    </div>
+    <div class="filter-row">
+      <span class="label">Area</span>
+      <select class="loc-select" id="locSelect">
+        <option value="">All neighbourhoods</option>
+      </select>
+      <button class="clear-btn" id="clearAll" type="button">Clear all ✕</button>
+    </div>
+    <div class="result-line">
+      <span><strong id="resultCount">12</strong> events match your filters</span>
+      <span id="activeSummary"></span>
+    </div>
+  </div>
+</div>
+
+<section class="events-section" id="events">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Discover events at Jatre 2026</h2>
+    </div>
+    <div class="grid" id="eventGrid"></div>
+  </div>
+</section>
+
+<section class="newsletter" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Subscribe to our newsletter</h2>
+      <p>Stay updated on upcoming events, programmes and everything happening at Bengaluru Jatre.</p>
+    </div>
+    <form class="nl-form" id="nlForm">
+      <input type="email" required placeholder="Email address" aria-label="Email address">
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div><strong>Bengaluru Jatre</strong> — an initiative by the Govt. of Karnataka &amp; Minister for Bengaluru Development.</div>
+    <div class="flinks">
+      <a href="#" onclick="return false">Follow @bengaluru.jatre</a>
+      <a href="#" onclick="return false">Terms &amp; Conditions</a>
+      <a href="#" onclick="return false">Privacy Policy</a>
+    </div>
+    <div>© 2026 Bengaluru Jatre. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+const ICONS = {
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.4 7-12a7 7 0 1 0-14 0c0 4.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+};
+
+const EVENTS = [
+  {title:"Bengaluru Fort Heritage Walk", subtitle:"Discover the stories of Bengaluru Fort.", date:"2026-12-04", genres:["Heritage","Activity"], venue:"Tipu Sultan's Summer Palace", location:"Chamarajpet", time:"08:00 – 11:00", link:"https://urbanaut.app/spot/in-the-footsteps-of-the-tiger-of-mysore", price:null, note:"Book your slot, then message on WhatsApp or email for the exact starting point."},
+  {title:"INTACH Parichay: Between Two Worlds", subtitle:"A heritage walk in Chamarajpet.", date:"2026-12-05", genres:["Heritage"], venue:"Fort High School", location:"Chamarajpet", time:"07:30 – 09:30", link:"https://urbanaut.app/spot/between-two-worlds-a-heritage-walk-in-chamrajpet", price:null, note:"Stories of the institutions and people who built this neighbourhood."},
+  {title:"Art is Life", subtitle:"Image beyond the frame.", date:"2026-12-05", endDate:"2026-12-06", genres:["Art","Workshop","Mixed"], venue:"Museum of Art & Photography (MAP)", location:"Bengaluru", time:"2 shows", link:"https://www.map-india.org/art-is-life-dec-2026/", price:"Free", note:null},
+  {title:"Remembering Green, Reconnecting with Nature", subtitle:"A nature walk & journalling experience.", date:"2026-12-12", genres:["Activity","Heritage"], venue:"Richmond Town Park", location:"Richmond Town", time:"08:00 – 09:30", link:"https://urbanaut.app/spot/remembering-green-reconnecting-with-nature", price:null, note:"Nature journalling to help you observe the world closely."},
+  {title:"Indian Artisans Haat", subtitle:"Crafts of India.", date:"2026-12-04", endDate:"2026-12-13", genres:["Craft","Art","Exhibition"], venue:"Rangoli Metro Art Centre", location:"MG Road", time:"10 shows", link:"https://www.instagram.com/theindianartisanshaat", price:"Free", note:null},
+  {title:"Garden City Walks: Central Bangalore", subtitle:"Explore how nature and the city are connected.", date:"2026-12-13", genres:["Activity","Heritage"], venue:"Cubbon Road", location:"Cubbon Road", time:"07:30 – 09:00", link:"https://forms.gle/KUzRaoiCz1V3JJAGA", price:null, note:null},
+  {title:"KR Market Heritage Trail", subtitle:"A walk through one of the oldest, busiest parts of the city.", date:"2026-12-08", genres:["Heritage","Activity"], venue:"K.R. Market", location:"KR Market", time:"08:00 – 11:30", link:"https://rzp.io/rzp/OA7ecDl", price:null, note:null},
+  {title:"Garden City Walks: Jayanagar", subtitle:"Discover the trees of this planned neighbourhood.", date:"2026-12-10", genres:["Activity","Heritage"], venue:"Jayanagar 4th Block", location:"Jayanagar", time:"07:30 – 09:00", link:"https://urbanaut.app/booking/jayanagartreewalk", price:null, note:null},
+  {title:"Lalbagh Heritage Trail", subtitle:"Explore Lalbagh beyond its greenery.", date:"2026-12-09", genres:["Heritage"], venue:"Lalbagh Botanical Garden", location:"Basavanagudi", time:"16:00 – 18:30", link:"https://rzp.io/rzp/iDvpoWXg", price:null, note:null},
+  {title:"Garden City Walks: Indiranagar", subtitle:"See Indiranagar through a green lens.", date:"2026-12-12", genres:["Activity","Heritage"], venue:"100 Feet Road", location:"Indiranagar", time:"08:00 – 10:00", link:"https://pedalintandem.com/experiences/thePITStop/tree-walk", price:null, note:null},
+  {title:"Whitefield Heritage Trail", subtitle:"Anglo-Indian history, heritage & stories.", date:"2026-12-06", genres:["Heritage","Activity"], venue:"Whitefield", location:"Whitefield", time:"09:00 – 12:00", link:"https://rzp.io/rzp/VVndrJ2", price:null, note:null},
+  {title:"Nagarathpete Heritage Walk", subtitle:"Tales of Sufis, silk & Shakti.", date:"2026-12-12", genres:["Heritage"], venue:"Nagarathpete", location:"Nagarathpete", time:"08:00 – 11:00", link:"https://urbanaut.app/spot/nagarathpete-darshan-heritage-walk", price:null, note:"Book your slot, then message on WhatsApp or email for the exact starting point."},
+];
+
+const ALL_GENRES = ["Heritage","Activity","Art","Workshop","Mixed","Craft","Exhibition"];
+
+const state = { search:"", genres:new Set(), dates:new Set(), location:"" };
+
+function fmtDateTile(iso){
+  const d = new Date(iso+"T00:00:00");
+  return { d: d.getDate(), m: d.toLocaleString("en-US",{month:"short"}) };
+}
+function fmtDateLabel(iso){
+  const d = new Date(iso+"T00:00:00");
+  return d.toLocaleString("en-US",{day:"2-digit",month:"short"});
+}
+
+function buildGenreChips(){
+  const box = document.getElementById("genreChips");
+  box.innerHTML = "";
+  ALL_GENRES.forEach(g=>{
+    const btn = document.createElement("button");
+    btn.className = "chip";
+    btn.type = "button";
+    btn.textContent = g;
+    btn.addEventListener("click", ()=>{
+      if(state.genres.has(g)) state.genres.delete(g); else state.genres.add(g);
+      render();
+    });
+    box.appendChild(btn);
+  });
+}
+
+function buildDateChips(){
+  const box = document.getElementById("dateChips");
+  box.innerHTML = "";
+  const uniqueDates = [...new Set(EVENTS.map(e=>e.date))].sort();
+  uniqueDates.forEach(iso=>{
+    const btn = document.createElement("button");
+    btn.className = "chip";
+    btn.type = "button";
+    btn.textContent = fmtDateLabel(iso);
+    btn.addEventListener("click", ()=>{
+      if(state.dates.has(iso)) state.dates.delete(iso); else state.dates.add(iso);
+      render();
+    });
+    box.appendChild(btn);
+  });
+}
+
+function buildLocSelect(){
+  const sel = document.getElementById("locSelect");
+  const locs = [...new Set(EVENTS.map(e=>e.location))].sort();
+  locs.forEach(loc=>{
+    const opt = document.createElement("option");
+    opt.value = loc; opt.textContent = loc;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener("change", ()=>{ state.location = sel.value; render(); });
+}
+
+function matches(e){
+  if(state.search){
+    const q = state.search.toLowerCase();
+    const hay = (e.title+" "+e.subtitle+" "+e.venue+" "+e.location).toLowerCase();
+    if(!hay.includes(q)) return false;
+  }
+  if(state.genres.size && !e.genres.some(g=>state.genres.has(g))) return false;
+  if(state.dates.size && !state.dates.has(e.date)) return false;
+  if(state.location && e.location !== state.location) return false;
+  return true;
+}
+
+function cardHTML(e){
+  const tile = fmtDateTile(e.date);
+  const dateRange = e.endDate ? `${fmtDateLabel(e.date)} – ${fmtDateLabel(e.endDate)}` : null;
+  return `
+  <article class="card">
+    <div class="card-top">
+      <div class="date-tile"><span class="d">${tile.d}</span><span class="m">${tile.m}</span></div>
+      <div class="card-head-text">
+        <h3>${e.title}</h3>
+        <div class="subtitle">${e.subtitle}</div>
+      </div>
+    </div>
+    <div class="tag-row">
+      ${e.genres.map(g=>`<span class="tag">${g}</span>`).join("")}
+      ${e.price ? `<span class="tag free">${e.price}</span>` : ""}
+    </div>
+    <div class="card-body">
+      <div class="meta-line">${ICONS.pin}<span>${e.venue}${dateRange?` · ${dateRange}`:""}</span></div>
+      <div class="meta-line">${ICONS.clock}<span>${e.time}</span></div>
+      ${e.note ? `<div class="note">${e.note}</div>` : ""}
+      <div class="card-foot">
+        <span class="price">${e.price ? "Free entry" : ""}</span>
+        <a class="know-more" href="${e.link}" target="_blank" rel="noopener">Know more →</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const grid = document.getElementById("eventGrid");
+  const filtered = EVENTS.filter(matches);
+  grid.innerHTML = filtered.length ? filtered.map(cardHTML).join("") : `
+    <div class="empty">
+      <div style="font-size:2rem">🪔</div>
+      <p>No events match these filters yet.</p>
+      <button class="clear-btn" onclick="clearAll()" type="button">Clear all filters</button>
+    </div>`;
+  document.getElementById("resultCount").textContent = filtered.length;
+
+  [...document.querySelectorAll("#genreChips .chip")].forEach(c=>c.classList.toggle("active", state.genres.has(c.textContent)));
+  [...document.querySelectorAll("#dateChips .chip")].forEach(c=>{
+    const iso = [...new Set(EVENTS.map(e=>e.date))].sort().find(d=>fmtDateLabel(d)===c.textContent);
+    c.classList.toggle("active", state.dates.has(iso));
+  });
+
+  const bits = [];
+  if(state.search) bits.push(`“${state.search}”`);
+  if(state.genres.size) bits.push([...state.genres].join(", "));
+  if(state.dates.size) bits.push([...state.dates].map(fmtDateLabel).join(", "));
+  if(state.location) bits.push(state.location);
+  document.getElementById("activeSummary").textContent = bits.length ? "Filtering by " + bits.join(" · ") : "";
+}
+
+function clearAll(){
+  state.search=""; state.genres.clear(); state.dates.clear(); state.location="";
+  document.getElementById("searchInput").value="";
+  document.getElementById("locSelect").value="";
+  render();
+}
+
+document.getElementById("searchForm").addEventListener("submit", ev=>{
+  ev.preventDefault();
+  state.search = document.getElementById("searchInput").value.trim();
+  render();
+});
+document.getElementById("searchInput").addEventListener("input", ev=>{
+  state.search = ev.target.value.trim();
+  render();
+});
+document.getElementById("clearAll").addEventListener("click", clearAll);
+document.getElementById("nlForm").addEventListener("submit", ev=>{
+  ev.preventDefault();
+  const btn = ev.target.querySelector("button");
+  const old = btn.textContent;
+  btn.textContent = "Subscribed ✓";
+  setTimeout(()=>btn.textContent=old, 2200);
+  ev.target.reset();
+});
+
+buildGenreChips();
+buildDateChips();
+buildLocSelect();
+render();
+</script>
