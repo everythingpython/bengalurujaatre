@@ -105,13 +105,13 @@ nav.topnav a:hover{color:var(--fg)}
 /* filter rail */
 .filter-rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:20;background:var(--bg);border-bottom:1px solid var(--border);padding-block:14px}
 .filter-rail .wrap{display:flex;flex-direction:column;gap:12px}
-.filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.filter-row .label{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;flex:none;width:72px}
+.filter-row{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.filter-row .label{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;flex:none;width:72px;padding-top:8px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
 .chip{border:1px solid var(--border);background:var(--chip-bg);color:var(--chip-fg);border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .chip:hover{border-color:var(--accent)}
 .chip.active{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-select.loc-select{appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--chip-bg) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%237b6f93" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 12px center/14px 14px;color:var(--chip-fg);border-radius:999px;padding:7px 34px 7px 14px;font-size:.84rem;font-weight:600;font-family:inherit;cursor:pointer}
+select.loc-select{appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--chip-bg) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%237b6f93" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 12px center/14px 14px;color:var(--chip-fg);border-radius:999px;padding:7px 34px 7px 14px;font-size:.84rem;font-weight:600;font-family:inherit;cursor:pointer;min-width:0;max-width:100%;flex:1 1 180px;text-overflow:ellipsis}
 select.loc-select:focus{outline:2px solid var(--accent);outline-offset:1px}
 select.loc-select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .clear-btn{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:700;cursor:pointer;flex:none}
@@ -172,9 +172,10 @@ footer.site a:hover{color:var(--fg)}
 
 @media (max-width:720px){
   nav.topnav{display:none}
-  .filter-row .label{width:auto}
+  .filter-row .label{width:auto;padding-top:0}
   .filter-rail{position:static}
   header.site{position:static}
+  select.loc-select{flex:1 1 100%}
 }
 </style>
 </head>
