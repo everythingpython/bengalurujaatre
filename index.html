@@ -67,6 +67,11 @@ h1,h2,h3,.display{font-family:Fraunces,Georgia,serif;text-wrap:balance}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
+/* disclaimer */
+.disclaimer{background:var(--accent-3);border-bottom:1px solid var(--border)}
+.disclaimer-inner{padding-block:10px;font-size:.82rem;font-weight:600;color:#2e2340;text-align:center;line-height:1.4}
+.disclaimer-inner a{color:#2e2340;text-decoration:underline;font-weight:700}
+
 /* header */
 header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--border)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg)}
@@ -175,6 +180,12 @@ footer.site a:hover{color:var(--fg)}
 </head>
 <body>
 
+<div class="disclaimer">
+  <div class="wrap disclaimer-inner">
+    <span>⚠️ Unofficial fan-made redesign — not affiliated with, endorsed by, or an initiative of the Government of Karnataka. Official site: <a href="https://www.bengalurujatre.in/" target="_blank" rel="noopener">bengalurujatre.in</a></span>
+  </div>
+</div>
+
 <header class="site">
   <div class="wrap site-inner">
     <a class="brand" href="#top"><span class="mark"></span>Bengaluru Jatre</a>
@@ -247,7 +258,8 @@ footer.site a:hover{color:var(--fg)}
 
 <footer class="site">
   <div class="wrap">
-    <div><strong>Bengaluru Jatre</strong> — an initiative by the Govt. of Karnataka &amp; Minister for Bengaluru Development.</div>
+    <div><strong>This is an unofficial, fan-made redesign</strong> of the Bengaluru Jatre events page — not affiliated with the Govt. of Karnataka, the Minister for Bengaluru Development, or Bengaluru Jatre itself.</div>
+    <div>The real festival and its official site: <a href="https://www.bengalurujatre.in/" target="_blank" rel="noopener">bengalurujatre.in</a></div>
     <div class="flinks">
       <a href="#" onclick="return false">Follow @bengaluru.jatre</a>
       <a href="#" onclick="return false">Terms &amp; Conditions</a>
