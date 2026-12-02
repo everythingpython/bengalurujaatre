@@ -122,6 +122,11 @@ select.loc-select:focus-visible{outline:2px solid var(--accent);outline-offset:1
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
 .card-media{position:relative;aspect-ratio:4/3;background:var(--surface-2)}
 .card-media img{width:100%;height:100%;object-fit:cover;display:block}
+.card-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:
+  radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 60%),
+  radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--accent-3) 22%, transparent), transparent 55%),
+  var(--surface-2)}
+.card-placeholder span{font-size:2.6rem;opacity:.85}
 .date-tile{position:absolute;top:12px;left:12px;width:54px;height:54px;border-radius:12px;background:color-mix(in srgb, var(--surface) 88%, transparent);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--border);box-shadow:var(--shadow)}
 .date-tile .d{font-family:Fraunces,serif;font-size:1.25rem;font-weight:600;line-height:1;color:var(--fg)}
 .date-tile .m{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -140,6 +145,7 @@ select.loc-select:focus-visible{outline:2px solid var(--accent);outline-offset:1
 .price{font-size:.8rem;font-weight:700;color:var(--accent-2)}
 .know-more{font-size:.82rem;font-weight:700;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .know-more:hover{text-decoration:underline}
+.know-more.muted{color:var(--muted);font-weight:600;cursor:default}
 
 .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted)}
 .empty button{margin-top:14px}
@@ -211,7 +217,7 @@ footer.site a:hover{color:var(--fg)}
       <button class="clear-btn" id="clearAll" type="button">Clear all ✕</button>
     </div>
     <div class="result-line">
-      <span><strong id="resultCount">12</strong> events match your filters</span>
+      <span><strong id="resultCount">84</strong> events match your filters</span>
       <span id="activeSummary"></span>
     </div>
   </div>
@@ -270,9 +276,81 @@ const EVENTS = [
   {title:"Garden City Walks: Indiranagar", subtitle:"See Indiranagar through a green lens.", date:"2026-12-12", genres:["Activity","Heritage"], venue:"100 Feet Road", location:"Indiranagar", time:"08:00 – 10:00", link:"https://pedalintandem.com/experiences/thePITStop/tree-walk", price:null, note:null, img:"images/garden-city-indiranagar.jpg"},
   {title:"Whitefield Heritage Trail", subtitle:"Anglo-Indian history, heritage & stories.", date:"2026-12-06", genres:["Heritage","Activity"], venue:"Whitefield", location:"Whitefield", time:"09:00 – 12:00", link:"https://rzp.io/rzp/VVndrJ2", price:null, note:null, img:"images/whitefield.jpg"},
   {title:"Nagarathpete Heritage Walk", subtitle:"Tales of Sufis, silk & Shakti.", date:"2026-12-12", genres:["Heritage"], venue:"Nagarathpete", location:"Nagarathpete", time:"08:00 – 11:00", link:"https://urbanaut.app/spot/nagarathpete-darshan-heritage-walk", price:null, note:"Book your slot, then message on WhatsApp or email for the exact starting point.", img:"images/nagarathpete.jpg"},
+  {title:"Bengaluru Story Stations", subtitle:"Step into Bengaluru's stories", date:"2026-12-04", endDate:"2026-12-13", genres:["Heritage","Activity","Exhibition"], venue:"Multiple Venues", location:"Multiple Venues", time:"10 shows", link:null, price:"Free", note:null, img:"images/more/e010.jpg"},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-07", genres:["Music","Art"], venue:"BDA Sculpture Park", location:"BDA Sculpture Park", time:"16:00 – 20:00", link:null, price:"Free", note:null, img:"images/more/e011.jpg"},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-07", genres:["Music","Art"], venue:"Swami Vivekananda Park", location:"Swami Vivekananda Park", time:"16:00 – 20:00", link:null, price:"Free", note:null, img:"images/more/e012.jpg"},
+  {title:"Domlur Dhamaka", subtitle:"Footpath Walk", date:"2026-12-05", genres:["Heritage","Activity"], venue:"Trinity Metro Entrance", location:"Trinity Metro Entrance", time:"07:00 – 10:00", link:null, price:"Free", note:null, img:"images/more/e013.jpg"},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-07", genres:["Music","Art"], venue:"Kempegowda Park", location:"Kempegowda Park", time:"16:00 – 20:00", link:null, price:"Free", note:null, img:"images/more/e014.jpg"},
+  {title:"Aerospace Nagara", subtitle:"Footpath Walk", date:"2026-12-06", genres:["Heritage","Activity"], venue:"Indiranagar", location:"Indiranagar", time:"18:00 – 20:00", link:null, price:"Free", note:null, img:"images/more/e015.jpg"},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-07", genres:["Music","Art"], venue:"Makkalakuta Park", location:"Makkalakuta Park", time:"16:00 – 20:00", link:null, price:"Free", note:null, img:"images/more/e016.jpg"},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-08", genres:["Music","Art"], venue:"Sahakara Nagara Park", location:"Sahakara Nagara Park", time:"16:00 – 20:00", link:null, price:"Free", note:null, img:"images/more/e017.jpg"},
+  {title:"Thanisandra Tamashe", subtitle:"Footpath Walk", date:"2026-12-04", genres:["Heritage","Activity"], venue:"Indira Canteen", location:"Indira Canteen", time:"07:00 – 10:00", link:null, price:"Free", note:null, img:"images/more/e018.jpg"},
+  {title:"Musical Extravaganza | Ricky Kej & Band", subtitle:"Grand Celebration", date:"2026-12-04", genres:["Music","Mixed"], venue:"Kamaraj Road (between MG Road and Cubbon Road)", location:"Kamaraj Road (between MG Road and Cubbon Road)", time:"20:00 – 21:30", link:null, price:"Free", note:null, img:"images/more/e019.jpg"},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-08", genres:["Music","Art"], venue:"Jayanagara Housing Society Park", location:"Jayanagara Housing Society Park", time:"16:00 – 20:00", link:null, price:null, note:null, img:"images/more/e020.jpg"},
+  {title:"Beginners Go Birding | GreenMic", subtitle:"Let's reconnect to the Blue Green Spaces around us", date:"2026-12-06", genres:["Activity","Children","Mixed"], venue:"Kommaghatta Lake", location:"Kommaghatta Lake", time:"06:00 – 10:00", link:null, price:"Free", note:null, img:"images/more/e021.jpg"},
+  {title:"Meditative Roots", subtitle:"A musical dialogue between saxophone & accordion", date:"2026-12-10", genres:["Music"], venue:"Sabha Blr", location:"Sabha Blr", time:"19:00 – 20:30", link:null, price:"Free", note:null, img:null},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-08", genres:["Music","Art"], venue:"Children's Park", location:"Children's Park", time:"16:00 – 20:00", link:null, price:"Free", note:null, img:"images/more/e023.jpg"},
+  {title:"Flavours of Karnataka", subtitle:"Specially curated for Jatre", date:"2026-12-04", endDate:"2026-12-13", genres:["Food"], venue:"Paragon Restaurant", location:"Paragon Restaurant", time:"10 shows", link:null, price:"Free", note:null, img:"images/more/e024.jpg"},
+  {title:"Birds @Bengaluru - Makkala Mela", subtitle:"Create. Relate. Celebrate!", date:"2026-12-06", endDate:"2026-12-13", genres:["Children","Craft","Activity","Mixed"], venue:"Kamaraj Road (between MG Road and Cubbon Road)", location:"Kamaraj Road (between MG Road and Cubbon Road)", time:"4 shows", link:null, price:"Free", note:null, img:"images/more/e025.jpg"},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-08", genres:["Music","Art"], venue:"Netaji Subhash Chandra Bose Park", location:"Netaji Subhash Chandra Bose Park", time:"16:00 – 20:00", link:null, price:"Free", note:null, img:"images/more/e026.jpg"},
+  {title:"BangalorEye", subtitle:"Bengaluru through our eyes..", date:"2026-12-07", endDate:"2026-12-13", genres:["Exhibition"], venue:"Cubbon Park", location:"Cubbon Park", time:"7 shows", link:null, price:"Free", note:null, img:"images/more/e027.jpg"},
+  {title:"KARUNADA VAIBHAVA", subtitle:"Celebrating the soul of Karnataka", date:"2026-12-09", genres:["Mixed"], venue:"Krupanidhi Degree College", location:"Krupanidhi Degree College", time:"18:00 – 20:00", link:null, price:"Free", note:null, img:"images/more/e028.jpg"},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-08", genres:["Music","Art"], venue:"Chik Lalbag Park", location:"Chik Lalbag Park", time:"16:00 – 20:00", link:null, price:"Free", note:null, img:"images/more/e029.jpg"},
+  {title:"Cultural Evening Program by ICCR: Bharatnatyam Recital by Vid. Harshini C", subtitle:null, date:"2026-12-11", genres:["Dance","Music"], venue:"National Gallery of Modern Art", location:"National Gallery of Modern Art", time:"17:00 – 18:00", link:null, price:null, note:null, img:"images/more/e030.jpg"},
+  {title:"Dhash Bengaluru Half Marathon 2026", subtitle:"By the runners, for the runners", date:"2026-12-06", genres:["Activity"], venue:"Field Marshal Sam Manekshaw Parade Ground", location:"Field Marshal Sam Manekshaw Parade Ground", time:"05:00 – 09:00", link:null, price:"Free", note:null, img:"images/more/e031.jpg"},
+  {title:"Bharatnatyam Group Dance", subtitle:"From Nrithya Kuteera (Guru Smt. Vidushi Deepa Bhat)", date:"2026-12-12", endDate:"2026-12-13", genres:["Dance"], venue:"Multiple Venues", location:"Multiple Venues", time:"2 shows", link:null, price:"Free", note:null, img:null},
+  {title:"Rameshwaram Cafenalli Bengaluru Jatre", subtitle:"Celebrating food, music & Bengaluru", date:"2026-12-04", endDate:"2026-12-13", genres:["Food"], venue:"Multiple Venues", location:"Multiple Venues", time:"10 shows", link:null, price:null, note:null, img:null},
+  {title:"The Edge Effect", subtitle:"Two Bharatanatyam dancers, live music and film", date:"2026-12-04", genres:["Dance","Music","Film","Mixed"], venue:"Shoonya - Centre for Art and Somatic Practices", location:"Shoonya - Centre for Art and Somatic Practices", time:"19:30 – 20:45", link:null, price:"Free", note:null, img:null},
+  {title:"Sandalwood Songs Live Band Singing: Diggajaru Kala Tanda", subtitle:null, date:"2026-12-05", endDate:"2026-12-12", genres:["Music"], venue:"Multiple Venues", location:"Multiple Venues", time:"2 shows", link:null, price:null, note:null, img:null},
+  {title:"Lasya: The Duet Edition", subtitle:"Smrithi Sridhar and Divya Dharmarajan", date:"2026-12-11", genres:["Dance"], venue:"Shoonya - Centre for Art and Somatic Practices", location:"Shoonya - Centre for Art and Somatic Practices", time:"19:30 – 20:30", link:null, price:"Free", note:null, img:null},
+  {title:"Chilipili Aata", subtitle:"Discover India's past through toys, crafts & games", date:"2026-12-11", genres:["Activity","Art","Mixed"], venue:"National Gallery of Modern Art", location:"National Gallery of Modern Art", time:"14:00 – 17:00", link:null, price:"Free", note:null, img:null},
+  {title:"Bengaluru Jathre 2026 – Philatelic Exhibition!", subtitle:"A philatelic exhibition", date:"2026-12-04", endDate:"2026-12-12", genres:["Heritage","Exhibition"], venue:"Bengaluru", location:"Bengaluru", time:"8 shows", link:null, price:"Free", note:null, img:null},
+  {title:"Echoes of Vrindavan", subtitle:"Celebrating the essence of Krishna in every form", date:"2026-12-11", genres:["Music","Dance"], venue:"Sri Venugopala Krishna Swami Temple", location:"Sri Venugopala Krishna Swami Temple", time:"18:00 – 22:00", link:null, price:"Free", note:null, img:null},
+  {title:"Bhakti Geethegalu by Dr. Chandrika Prahallad & team", subtitle:"ಒಂದೇ ವೇದಿಕೆ... ಅನೇಕ ಸಂಭ್ರಮಗಳು... ಒಂದೇ ಸಂಸ್ಕೃತಿ", date:"2026-12-05", genres:["Music","Heritage"], venue:"Sri Prasanna Veeranjaneya Swamy Temple", location:"Sri Prasanna Veeranjaneya Swamy Temple", time:"18:00 – 22:00", link:null, price:"Free", note:null, img:null},
+  {title:"The Magic of Karnataka Puppetry", subtitle:"Let the strings pull you into a world of wonder!", date:"2026-12-04", genres:["Theatre","Craft"], venue:"Prestige Tech Park", location:"Prestige Tech Park", time:"16:00 – 17:00", link:null, price:"Free", note:null, img:null},
+  {title:"Feathers Under the Skin", subtitle:"A movement workshop with Anna Anderegg", date:"2026-12-06", genres:["Workshop"], venue:"Attakkalari Centre for Movement Arts", location:"Attakkalari Centre for Movement Arts", time:"11:00 – 14:00", link:null, price:"Free", note:null, img:null},
+  {title:"Interactive City Mural Wall", subtitle:"Paint the city, together!", date:"2026-12-04", genres:["Art"], venue:"Prestige Tech Park", location:"Prestige Tech Park", time:"15:00 – 17:00", link:null, price:"Free", note:null, img:null},
+  {title:"Contemporary Expressions in Dance", subtitle:"Attakkalari open workshop", date:"2026-12-09", genres:["Workshop"], venue:"Attakkalari Centre for Movement Arts", location:"Attakkalari Centre for Movement Arts", time:"17:00 – 19:00", link:null, price:"Free", note:null, img:null},
+  {title:"Sambhrama", subtitle:"A celebration of colours, culture and creativity", date:"2026-12-09", genres:["Dance","Mixed"], venue:"Shalini Ground, Jayanagara 5th Block", location:"Shalini Ground, Jayanagara 5th Block", time:"19:00 – 20:00", link:null, price:null, note:null, img:null},
+  {title:"Shuffled by Anish Victor", subtitle:"A solo performance by Anish Victor", date:"2026-12-08", genres:["Theatre"], venue:"Attakkalari Centre for Movement Arts", location:"Attakkalari Centre for Movement Arts", time:"18:30 – 20:00", link:null, price:"Free", note:null, img:null},
+  {title:"Jatre Bazaar - Artisanal Flea Market", subtitle:"Take home a piece of Karnataka!", date:"2026-12-07", endDate:"2026-12-10", genres:["Exhibition","Mixed"], venue:"Prestige Tech Park", location:"Prestige Tech Park", time:"4 shows", link:null, price:"Free", note:null, img:null},
+  {title:"Kannada Sing-Along with Swarapaana", subtitle:"Thousands of voices, one celebration", date:"2026-12-05", genres:["Music"], venue:"Kamaraj Road (between MG Road and Cubbon Road)", location:"Kamaraj Road (between MG Road and Cubbon Road)", time:"16:00 – 17:30", link:null, price:null, note:null, img:null},
+  {title:"Rakthachamundi Thottam - Mohiniyattam Performance", subtitle:"Showcase of movement, expression and storytelling", date:"2026-12-12", genres:["Dance","Mixed"], venue:"Attakkalari Centre for Movement Arts", location:"Attakkalari Centre for Movement Arts", time:"14:00 – 19:00", link:null, price:"Free", note:null, img:null},
+  {title:"Best Kept Secret Live @ Prestige Tech Park, ORR", subtitle:"Live concert by Bengaluru's very own rockstars!", date:"2026-12-10", genres:["Music","Mixed"], venue:"Prestige Tech Park", location:"Prestige Tech Park", time:"17:00 – 20:30", link:null, price:"Free", note:null, img:null},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-12", genres:["Music","Art"], venue:"Byrsandra Lake Park", location:"Byrsandra Lake Park", time:"16:00 – 20:00", link:null, price:null, note:null, img:null},
+  {title:"Namma Mane, Namma Nritya", subtitle:"Celebration of dance, music and togetherness", date:"2026-12-13", genres:["Dance"], venue:"Attakkalari Centre for Movement Arts", location:"Attakkalari Centre for Movement Arts", time:"16:00 – 19:00", link:null, price:"Free", note:null, img:null},
+  {title:"Stand Up Comedy by Anmol Garg", subtitle:"Laugh out loud with Anmol Garg!", date:"2026-12-12", genres:["Activity"], venue:"Prestige Tech Forest", location:"Prestige Tech Forest", time:"17:00 – 20:00", link:null, price:"Free", note:null, img:null},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-12", genres:["Music","Art"], venue:"Bugle Rock Park", location:"Bugle Rock Park", time:"16:00 – 20:00", link:null, price:"Free", note:null, img:null},
+  {title:"Makkala Mela", subtitle:"A fun-filled day for children and families", date:"2026-12-05", endDate:"2026-12-13", genres:["Children","Activity","Mixed"], venue:"Kamaraj Road (between MG Road and Cubbon Road)", location:"Kamaraj Road (between MG Road and Cubbon Road)", time:"4 shows", link:null, price:"Free", note:null, img:null},
+  {title:"Sunidhi Ganesh Live", subtitle:"Music concert", date:"2026-12-06", genres:["Music","Mixed"], venue:"Kamaraj Road (between MG Road and Cubbon Road)", location:"Kamaraj Road (between MG Road and Cubbon Road)", time:"20:00 – 21:30", link:null, price:"Free", note:null, img:null},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-12", genres:["Music","Art"], venue:"Amruthahalli Lake Walking Park", location:"Amruthahalli Lake Walking Park", time:"16:00 – 20:00", link:null, price:null, note:null, img:null},
+  {title:"Praveen D Rao - Swara Sangama", subtitle:null, date:"2026-12-12", genres:["Music"], venue:"Kamaraj Road (between MG Road and Cubbon Road)", location:"Kamaraj Road (between MG Road and Cubbon Road)", time:"16:00 – 17:30", link:null, price:"Free", note:null, img:null},
+  {title:"Green Literature Festival", subtitle:null, date:"2026-12-05", genres:["Talks","Children"], venue:"Century Club", location:"Century Club", time:"All day", link:null, price:null, note:null, img:null},
+  {title:"Christmas Heritage Jatre", subtitle:null, date:"2026-12-05", genres:["Heritage","Activity"], venue:"CSI All Saints Church", location:"CSI All Saints Church", time:"08:00 – 11:30", link:null, price:null, note:null, img:null},
+  {title:"Dinosaur Egg Detectives - A Mongolia Adventure", subtitle:null, date:"2026-12-05", endDate:"2026-12-12", genres:["Mixed"], venue:"Pops of Pastel", location:"Pops of Pastel", time:"4 shows", link:null, price:"Free", note:null, img:null},
+  {title:"The Music Scene at Bengaluru Jatre", subtitle:"Busking in your neighborhood", date:"2026-12-04", genres:["Music","Art"], venue:"Kempegowda Park", location:"Kempegowda Park", time:"16:00 – 20:00", link:null, price:null, note:null, img:null},
+  {title:"Cottonpete Heritage Walk", subtitle:null, date:"2026-12-06", genres:["Heritage"], venue:"Tulasi Thota Road", location:"Tulasi Thota Road", time:"08:00 – 11:00", link:null, price:"Free", note:null, img:null},
+  {title:"Bengaluru Heritage Hunt", subtitle:null, date:"2026-12-04", endDate:"2026-12-13", genres:["Activity","Heritage","Mixed"], venue:"Bengaluru", location:"Bengaluru", time:"10 shows", link:null, price:null, note:null, img:null},
+  {title:"Fraser Town Heritage Walk", subtitle:null, date:"2026-12-05", genres:["Heritage"], venue:"Fraser Town", location:"Fraser Town", time:"08:00 – 11:00", link:null, price:"Free", note:null, img:null},
+  {title:"Mast Mahila Mandali", subtitle:null, date:"2026-12-05", genres:["Film","Art","Mixed"], venue:"Bangalore International Centre", location:"Bangalore International Centre", time:"11:30 – 13:30", link:null, price:"Free", note:null, img:null},
+  {title:"Everyday Heroes", subtitle:null, date:"2026-12-04", endDate:"2026-12-13", genres:["Theatre","Dance","Music"], venue:"Fort High School", location:"Fort High School", time:"10 shows", link:null, price:"Free", note:null, img:null},
+  {title:"Carnatic Fantasy", subtitle:null, date:"2026-12-08", genres:["Music","Mixed"], venue:"Rama Mandira Ground", location:"Rama Mandira Ground", time:"20:00 – 21:30", link:null, price:null, note:null, img:null},
+  {title:"Basavanagudi Thindi Walk", subtitle:null, date:"2026-12-11", genres:["Food","Heritage"], venue:"Basavanagudi", location:"Basavanagudi", time:"16:30 – 19:00", link:null, price:"Free", note:null, img:null},
+  {title:"Cradle to Grave: Welfare in India", subtitle:null, date:"2026-12-05", genres:["Talks"], venue:"Bangalore International Centre", location:"Bangalore International Centre", time:"18:30 – 20:00", link:null, price:"Free", note:null, img:null},
+  {title:"Art & Craft Experience Center: Channapatna Craft", subtitle:null, date:"2026-12-04", endDate:"2026-12-13", genres:["Art","Exhibition"], venue:"National Gallery of Modern Art", location:"National Gallery of Modern Art", time:"9 shows", link:null, price:"Free", note:null, img:null},
+  {title:"Lambani Nritya", subtitle:null, date:"2026-12-11", genres:["Dance","Heritage","Music","Mixed"], venue:"IWWA, Bangalore Center", location:"IWWA, Bangalore Center", time:"17:00 – 20:00", link:null, price:"Free", note:null, img:null},
+  {title:"Cultivating Organisational Longevity", subtitle:null, date:"2026-12-06", genres:["Talks"], venue:"Bangalore International Centre", location:"Bangalore International Centre", time:"18:00 – 19:30", link:null, price:"Free", note:null, img:null},
+  {title:"QUANTUM Trails", subtitle:null, date:"2026-12-05", genres:["Exhibition","Art","Mixed"], venue:"Science Gallery Bengaluru", location:"Science Gallery Bengaluru", time:"16:30 – 18:00", link:null, price:"Free", note:null, img:null},
+  {title:"Oota Company", subtitle:null, date:"2026-12-11", genres:["Food","Music","Activity","Mixed"], venue:"Doctor Ambedkar Road", location:"Doctor Ambedkar Road", time:"17:00 – 23:00", link:null, price:"Free", note:null, img:null},
+  {title:"Dasavani", subtitle:null, date:"2026-12-08", genres:["Music","Heritage"], venue:"IWWA, Bangalore Center", location:"IWWA, Bangalore Center", time:"18:00 – 20:00", link:null, price:"Free", note:null, img:null},
+  {title:"Porous Matter", subtitle:null, date:"2026-12-11", endDate:"2026-12-12", genres:["Mixed","Dance","Art"], venue:"Science Gallery Bengaluru", location:"Science Gallery Bengaluru", time:"2 shows", link:null, price:null, note:null, img:null},
+  {title:"Science Experience Walkthrough in Sanskrit", subtitle:null, date:"2026-12-11", genres:["Exhibition","Activity","Mixed"], venue:"ParSEC Jayanagar", location:"ParSEC Jayanagar", time:"16:00 – 17:00", link:null, price:"Free", note:null, img:null},
+  {title:"Bengaluru's Historical Pete Bazaar", subtitle:null, date:"2026-12-04", endDate:"2026-12-13", genres:["Heritage","Activity","Mixed"], venue:"Fort High School", location:"Fort High School", time:"10 shows", link:null, price:"Free", note:null, img:null},
+  {title:"The Manganiyar Seduction", subtitle:null, date:"2026-12-12", genres:["Music","Theatre"], venue:"Kamaraj Road (between MG Road and Cubbon Road)", location:"Kamaraj Road (between MG Road and Cubbon Road)", time:"20:00 – 21:30", link:null, price:"Free", note:null, img:null},
+  {title:"The Sacred and the Erotic in Indian Art", subtitle:null, date:"2026-12-04", endDate:"2026-12-06", genres:["Talks","Art"], venue:"Bangalore International Centre", location:"Bangalore International Centre", time:"3 shows", link:null, price:null, note:null, img:null},
 ];
 
-const ALL_GENRES = ["Heritage","Activity","Art","Workshop","Mixed","Craft","Exhibition"];
+const ALL_GENRES = ["Heritage","Activity","Art","Music","Dance","Theatre","Film","Food","Children","Talks","Workshop","Mixed","Craft","Exhibition"];
 
 const state = { search:"", genres:new Set(), dates:new Set(), location:"" };
 
@@ -301,14 +379,31 @@ function buildGenreChips(){
   });
 }
 
+function allFestivalDates(){
+  let min = EVENTS[0].date, max = EVENTS[0].endDate || EVENTS[0].date;
+  EVENTS.forEach(e=>{
+    if(e.date < min) min = e.date;
+    const end = e.endDate || e.date;
+    if(end > max) max = end;
+  });
+  const out = [];
+  let cur = new Date(min+"T00:00:00");
+  const last = new Date(max+"T00:00:00");
+  while(cur <= last){
+    out.push(cur.toISOString().slice(0,10));
+    cur.setDate(cur.getDate()+1);
+  }
+  return out;
+}
+
 function buildDateChips(){
   const box = document.getElementById("dateChips");
   box.innerHTML = "";
-  const uniqueDates = [...new Set(EVENTS.map(e=>e.date))].sort();
-  uniqueDates.forEach(iso=>{
+  allFestivalDates().forEach(iso=>{
     const btn = document.createElement("button");
     btn.className = "chip";
     btn.type = "button";
+    btn.dataset.iso = iso;
     btn.textContent = fmtDateLabel(iso);
     btn.addEventListener("click", ()=>{
       if(state.dates.has(iso)) state.dates.delete(iso); else state.dates.add(iso);
@@ -329,14 +424,24 @@ function buildLocSelect(){
   sel.addEventListener("change", ()=>{ state.location = sel.value; render(); });
 }
 
+const GENRE_EMOJI = {
+  Heritage:"🏛️", Activity:"🏃", Art:"🎨", Workshop:"🔧", Mixed:"✨", Craft:"🧵",
+  Exhibition:"🖼️", Music:"🎵", Dance:"💃", Theatre:"🎭", Film:"🎬", Food:"🍽️",
+  Children:"🧒", Talks:"🗣️",
+};
+
+function eventSpansDate(e, iso){
+  return iso >= e.date && iso <= (e.endDate || e.date);
+}
+
 function matches(e){
   if(state.search){
     const q = state.search.toLowerCase();
-    const hay = (e.title+" "+e.subtitle+" "+e.venue+" "+e.location).toLowerCase();
+    const hay = (e.title+" "+(e.subtitle||"")+" "+e.venue+" "+e.location).toLowerCase();
     if(!hay.includes(q)) return false;
   }
   if(state.genres.size && !e.genres.some(g=>state.genres.has(g))) return false;
-  if(state.dates.size && !state.dates.has(e.date)) return false;
+  if(state.dates.size && ![...state.dates].some(d=>eventSpansDate(e,d))) return false;
   if(state.location && e.location !== state.location) return false;
   return true;
 }
@@ -344,16 +449,19 @@ function matches(e){
 function cardHTML(e){
   const tile = fmtDateTile(e.date);
   const dateRange = e.endDate ? `${fmtDateLabel(e.date)} – ${fmtDateLabel(e.endDate)}` : null;
+  const media = e.img
+    ? `<img src="${e.img}" alt="${e.title}" loading="lazy">`
+    : `<div class="card-placeholder"><span>${GENRE_EMOJI[e.genres[0]] || "🎪"}</span></div>`;
   return `
   <article class="card">
     <div class="card-media">
-      <img src="${e.img}" alt="${e.title}" loading="lazy">
+      ${media}
       <div class="date-tile"><span class="d">${tile.d}</span><span class="m">${tile.m}</span></div>
     </div>
     <div class="card-top">
       <div class="card-head-text">
         <h3>${e.title}</h3>
-        <div class="subtitle">${e.subtitle}</div>
+        ${e.subtitle ? `<div class="subtitle">${e.subtitle}</div>` : ""}
       </div>
     </div>
     <div class="tag-row">
@@ -366,7 +474,7 @@ function cardHTML(e){
       ${e.note ? `<div class="note">${e.note}</div>` : ""}
       <div class="card-foot">
         <span class="price">${e.price ? "Free entry" : ""}</span>
-        <a class="know-more" href="${e.link}" target="_blank" rel="noopener">Know more →</a>
+        ${e.link ? `<a class="know-more" href="${e.link}" target="_blank" rel="noopener">Know more →</a>` : `<span class="know-more muted">Details on site</span>`}
       </div>
     </div>
   </article>`;
@@ -385,8 +493,7 @@ function render(){
 
   [...document.querySelectorAll("#genreChips .chip")].forEach(c=>c.classList.toggle("active", state.genres.has(c.textContent)));
   [...document.querySelectorAll("#dateChips .chip")].forEach(c=>{
-    const iso = [...new Set(EVENTS.map(e=>e.date))].sort().find(d=>fmtDateLabel(d)===c.textContent);
-    c.classList.toggle("active", state.dates.has(iso));
+    c.classList.toggle("active", state.dates.has(c.dataset.iso));
   });
 
   const bits = [];
